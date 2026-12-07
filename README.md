@@ -110,7 +110,22 @@ git clone https://github.com/enzosrs/bug-hunter-skill.git ~/.agents/skills/bug-h
 
 ## Complete Setup Guide (REA + SAST + DevTools MCP)
 
-Works immediately on source code, and gains full **bundled JS debugging, live browser DOM/network tracing, SAST taint analysis, and CVE hunting** once you set up Steps 1–4 below.
+Works immediately on source code, and gains full **bundled JS debugging, live browser DOM/network tracing, SAST taint analysis, and CVE hunting** with setup below.
+
+### Automated One-Command Windows Setup (`setup.ps1`)
+
+Clone the repo and run `setup.ps1` to install the skill into `~/.agents/skills` (and detected agents), install **Trivy, Gitleaks, OSV-Scanner, uv, and Semgrep**, set up **REA + Semgrep + Chrome DevTools MCPs** (with automatic `mcp_config.json` backup), and verify everything:
+
+```powershell
+git clone https://github.com/enzosrs/bug-hunter-skill.git
+cd bug-hunter-skill
+powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
+```
+*(Optional flags: `-DryRun`, `-SkipRea`, `-SkipTools`, `-AllClients`.)*
+
+---
+
+### Manual Step-by-Step Setup
 
 ### Step 1: Set Up REA (`rea-agents`) for Bundle & Runtime Bug Hunting
 
@@ -221,6 +236,7 @@ bug-hunter-nextgen/
 ├── LICENSE                                      # MIT License
 ├── .gitignore
 ├── scripts/
+│   ├── setup.ps1                                # Automated skill + scanners + REA + MCP installer
 │   └── verify-tools.ps1                         # Cross-tool CLI + REA health preflight script
 └── references/
     ├── bug-taxonomy.md                          # Next.js/React, API, DB, concurrency, payment & AI stream taxonomy
