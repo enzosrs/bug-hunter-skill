@@ -131,20 +131,24 @@ powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 
 `bug-hunter-nextgen` uses **REA** (`rea-agents`) when debugging shipped JS bundles, Electron apps, live browser state mismatches, or version regressions. *(Configure `rea-agents` locally—no separate REA repository publish is needed.)*
 
-1. **Install Node.js `v20+`**.
-2. **Preview & run REA setup:**
+1. **Install Node.js `v22+` / `v24+`**.
+2. **Install `rea-agents` globally (adds permanent `rea` CLI & avoids temp cache drift):**
+   ```bash
+   npm install -g rea-agents@latest
+   ```
+3. **Preview & run REA setup:**
    ```bash
    # Preview setup plan safely first
-   npx -y rea-agents@latest setup --dry-run --json
+   rea setup --dry-run --json
 
    # Apply setup for your client (antigravity, claude-code, codex, cursor)
-   npx -y rea-agents@latest setup --yes
+   rea setup --yes
    ```
-3. **Verify REA MCP health:**
+4. **Verify REA MCP health:**
    ```bash
-   npx -y rea-agents@latest doctor --client antigravity --json
+   rea doctor --client antigravity --json
    ```
-4. **Zero-MCP CLI Fallback (if running without MCP):**
+5. **Zero-MCP CLI Fallback (if running without MCP):**
    ```bash
    npx -y rea-agents@7.0.0 analyze-javascript-application /absolute/path/to/app --json
    ```
