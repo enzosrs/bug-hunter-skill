@@ -33,9 +33,9 @@ git clone --depth 1 https://github.com/enzosrs/bug-hunter-skill.git "$env:TEMP\b
 ## Table of Contents
 
 - [1-Click Install (`npx`)](#1-click-install-npx)
-
 - [Why Use Bug Hunter Next-Gen?](#why-use-bug-hunter-next-gen)
 - [How It Works (13-Step Root-Cause Pipeline)](#how-it-works-13-step-root-cause-pipeline)
+- [What Can This Skill Do?](#what-can-this-skill-do)
 - [Supported AI Agents](#supported-ai-agents)
 - [What This Skill Covers](#what-this-skill-covers)
 - [Quick Start & Installation (`add-skill`)](#quick-start-and-installation-add-skill)
@@ -43,7 +43,6 @@ git clone --depth 1 https://github.com/enzosrs/bug-hunter-skill.git "$env:TEMP\b
 - [Usage Guide & Prompt Cookbook](#usage-guide-and-prompt-cookbook)
 - [Frequently Asked Questions (FAQ)](#frequently-asked-questions-faq)
 - [Repository Structure](#repository-structure)
-- [SEO Keywords & GitHub Topics](#seo-keywords-and-github-topics)
 - [Contributing, Community & License](#contributing-community-and-license)
 
 ---
@@ -80,6 +79,24 @@ Standard AI debugging guesses symptoms, wraps crashing blocks in silent `try/cat
       ▼
 5. Patch Cleanly -> Re-Run Regression + Performance + Blast-Radius Checks
 ```
+
+### How It Activates & Operates Inside Your Agent
+1. **Preflight & Recon:** Runs tool preflight (`Semgrep`, `Trivy`, `Gitleaks`, `tsc`, `eslint`, `DevTools`, `REA`) and maps architecture + callers before diagnosing.
+2. **`Trigger -> State -> Sink` Tracing:** Instead of guessing or hiding errors with silent `try/catch`, builds a deterministic reproduction test and greps the whole repo for identical sibling bugs.
+3. **Scope-Matched Output:** Everyday bugs use **Concise Quick-Fix Mode** (`Root Cause -> Patch -> Test Evidence -> Blast Radius`); full audits produce structured **17-field bug reports**.
+
+---
+
+## What Can This Skill Do?
+
+| Bug Hunting Task | Concrete Capabilities & Fixes |
+| :--- | :--- |
+| **React 19 & Next.js 15+ Debugging** | Fixes SSR/CSR hydration mismatches, middleware vs. `?_rsc=` auth gaps, unawaited async `params`/`cookies()`, Server Action double-submits, stale auth storage, and `useEffect` loops. |
+| **Streaming, SSE & Memory Leak Hunting** | Catches uncleaned `AbortController` / `ReadableStream` readers (AI token leaks), dangling timers, WebSocket leaks, and unguarded `JSON.parse`/`BigInt` crashes. |
+| **Database & Concurrency (TOCTOU) Races** | Reproduces parallel race conditions in claims/orders/quotas, adds atomic `UPDATE ... WHERE` / DB `UNIQUE` constraints, fixes timezone/UTC drift and float money math. |
+| **Payment & Webhook Reliability** | Eliminates duplicate crediting, unverified redirect query params, retry deadlocks, and unstable `OFFSET` pagination bugs. |
+| **Compiled Bundle & Live Browser Repro** | Uses `chrome-devtools-mcp`, Playwright, and `rea` (`analyze_javascript_application`, `capture_browser_scenario`) to catch runtime & minified production issues. |
+| **Automated Before/After Proof** | Delivers deterministic regression tests that fail before the patch and pass after the final edit, plus full Windows/Linux path safety checks. |
 
 ---
 
@@ -268,17 +285,6 @@ bug-hunter-nextgen/
     ├── discovery-and-testing.md                 # SAST, fuzzing, differential, race & browser discovery
     ├── root-cause-workflows.md                  # 13-step bug workflow, concise mode & 17-field audit format
     └── tooling-and-mcp-setup.md                 # MCP preflight, Semgrep/Trivy/Gitleaks/OSV/REA setup guide
-```
-
----
-
-## SEO Keywords & GitHub Topics
-
-```text
-bug-hunting, debugging, root-cause-analysis, static-analysis, sast, nextjs-debugging,
-react-debugging, race-conditions, toctou, memory-leaks, semgrep, rea-agents,
-chrome-devtools-mcp, playwright, regression-testing, full-stack-testing, agent-skill,
-claude-code-skill, antigravity-skill, cursor-skill, skills-sh
 ```
 
 ---
