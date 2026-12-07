@@ -11,7 +11,28 @@
 
 ---
 
+## 1-Click Install (`npx`)
+
+> **Instant skill install** via `npx`, or run the **1-Click Full Setup** right below to also auto-install **REA + Semgrep + Trivy + Gitleaks + OSV-Scanner + Chrome DevTools MCP**.
+
+```bash
+# 1-Click Skill Install (Global — All Detected AI Agents)
+npx -y skills add enzosrs/bug-hunter-skill -g -y
+
+# Or install into the current project workspace only
+npx -y skills add enzosrs/bug-hunter-skill -y
+```
+
+**1-Click Full Windows Setup (Skill + REA + Bug-Hunting Scanners + MCPs):**
+```powershell
+git clone --depth 1 https://github.com/enzosrs/bug-hunter-skill.git "$env:TEMP\bug-hunter-skill"; powershell -ExecutionPolicy Bypass -File "$env:TEMP\bug-hunter-skill\scripts\setup.ps1"
+```
+
+---
+
 ## Table of Contents
+
+- [1-Click Install (`npx`)](#1-click-install-npx)
 
 - [Why Use Bug Hunter Next-Gen?](#why-use-bug-hunter-next-gen)
 - [How It Works (13-Step Root-Cause Pipeline)](#how-it-works-13-step-root-cause-pipeline)
